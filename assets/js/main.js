@@ -38,7 +38,7 @@
           <div class="wcard__inner">
             <div class="wcard__art" data-ill="${p.ill}"${p.ill === 'researcher' && p.researchTag ? ` data-ill-arg="${p.researchTag}"` : ''}></div>
             <div class="wcard__info">
-              <div class="wcard__top"><span class="wcard__no">${p.no}</span><span class="label">${p.category} · ${p.year}</span></div>
+              <div class="wcard__top"><span class="wcard__no">${p.no}</span><span class="label">${[...p.category.split(' · '), p.year].map((s) => `<span class="nw">${s}</span>`).join(' ')}</span></div>
               <div>
                 <h3 class="display wcard__title">${p.title[0]}<span class="serif">${p.title[1]}</span></h3>
                 <p class="wcard__short">${p.short}</p>
