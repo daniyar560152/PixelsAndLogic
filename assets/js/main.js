@@ -38,7 +38,7 @@
           <div class="wcard__inner">
             <div class="wcard__art" data-ill="${p.ill}"${p.ill === 'researcher' && p.researchTag ? ` data-ill-arg="${p.researchTag}"` : ''}></div>
             <div class="wcard__info">
-              <div class="wcard__top"><span class="wcard__no">${p.no}</span><span class="label">${[...p.category.split(' · '), p.year].map((s) => `<span class="nw">${s}</span>`).join(' ')}</span></div>
+              <div class="wcard__top"><span class="wcard__no">${p.no}</span></div>
               <div>
                 <h3 class="display wcard__title">${p.title[0]}<span class="serif">${p.title[1]}</span></h3>
                 <p class="wcard__short">${p.short}</p>
@@ -46,7 +46,6 @@
               <div class="wcard__metrics">
                 ${p.impact.slice(0, 2).map((m) => `<div class="wcard__metric"><b>${m.prefix || ''}${m.value}${m.suffix}</b><span>${m.label}</span></div>`).join('')}
               </div>
-              ${(() => { const t = p.tools.filter((x) => !/^fig(ma|jam)$/i.test(x)).slice(0, 4); return t.length ? `<div class="wcard__tags">${t.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''; })()}
             </div>
             <div class="wcard__sticker" data-sticker="${p.cardSticker || stickers[i % stickers.length]}"></div>
           </div>
